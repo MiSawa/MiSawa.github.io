@@ -19,8 +19,8 @@
     <meta name="description" content="Dinic 法の実装手法の解説と時間計算量の解析、特殊なグラフ上での時間計算量の解析。" />
     <meta name="twitter:description" content="Dinic 法の実装手法の解説と時間計算量の解析、特殊なグラフ上での時間計算量の解析。" />
     <meta property="og:description" content="Dinic 法の実装手法の解説と時間計算量の解析、特殊なグラフ上での時間計算量の解析。" />
-    <link href="/stylesheets/normalize-9D68B9A1.css" rel="stylesheet" />
-    <link href="/stylesheets/all-BE4B6E2E.css" rel="stylesheet" />
+    <link href="/stylesheets/normalize-DF5FACBF.css" rel="stylesheet" />
+    <link href="/stylesheets/all-69792B1F.css" rel="stylesheet" />
     
     <script>
       window.WebFontConfig = {
@@ -324,8 +324,8 @@ dual-primal step 一回につき, 少なくとも一回フローを更新でき�
 最大流-最小カット定理から, 実行中のある時点でのある残余カットの容量が $F (\ge 1)$ であるとき, その後 $O(F m)$ でアルゴリズムが終了することも言える.</p>
 <p>さて, 辺容量の平均が $k$ であるとする.
 primal step で発見したパスに属する各辺からは, 残余容量が少なくとも $1$ 減らされる. 残余容量の合計は $O(k m)$ であるから, 各 primal step は $O(k m + m) = O(km)$ である.</p>
-<p>一方, $l \in \set{1,\dots,n-1}$ を任意にひとつ選び, $l \ge \label(t)$ であるような最初の dual-primal step が開始した時点を考える.
-$V_i = \set{ v \setmid \label(t) = i}, W_i = \set{ v \setmid \label(t) \le i } = \cup_{j=0}^{i} U_j$, とすると, 残余容量が正であるような辺 $(u, v)$ は $\label(u) + 1 \ge \label(v)$ であるから, $W_i$ による残余カット容量は $V_i$ と $V_{i+1}$ の間の辺の残余容量の和である. 従って, $W_i$ による残余カット容量の($i$ を動かしたときの)和は辺容量の和以下, すなわち高々 $km$ である.
+<p>一方, $l \in \set{1,\dots,n-1}$ を任意にひとつ選び, $l \le \label(t)$ であるような最初の dual-primal step が開始した時点を考える.
+$V_i = \set{ v \setmid \label(v) = i}, W_i = \set{ v \setmid \label(v) \le i } = \cup_{j=0}^{i} V_j$, とすると, 残余容量が正であるような辺 $(u, v)$ は $\label(u) + 1 \ge \label(v)$ であるから, $W_i$ による残余カット容量は $V_i$ と $V_{i+1}$ の間の辺の残余容量の和である. 従って, $W_i$ による残余カット容量の($i$ を動かしたときの)和は辺容量の和以下, すなわち高々 $km$ である.
 $W_i$ は $0 \le i < l$ で $s$-$t$ カットを与えるから, この $l$ 個のカットの残余カット容量の最小値は $km / l$ 以下である.</p>
 <p>以上から, 各辺の容量が高々 $k$ であるとき, $l \ge \label(t)$ であるような最初の dual-primal step に至るまでにかかる時間計算量は $O(kml)$ であり, この後最大流に至るまでの時間計算量は $O((km / l) m)$ であるから, 合計で $O(kml + (km/l) m)$ であり, $l = \sqrt{m}$ とすれば $O(k m^{3/2})$ であることがわかった.</p>
 <p>更に, 各辺の容量が高々 $k$ で, 多重辺が無いとする. $0 \le i < l$ に対する $V_i$ を, $(V_0, V_1), (V_2, V_3), \dots$ のようにペアに分割すると, 少なくとも1つのペア $(V_i, V_{i+1})$ の要素数の合計が $O(2n / l) = O(n / l)$ である. 従って, このペア間の辺の残余容量の合計, すなわち $W_i$ による残余カット容量は $O(k (n / l)^2)$ である.
